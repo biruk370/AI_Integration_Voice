@@ -136,12 +136,19 @@ export function Dashboard() {
   return (
     <div className="min-h-screen p-2.5 sm:p-4 md:p-5 bg-gradient-to-br from-[#dceaff] via-[#f0f6ff] to-[#d5e6ff]">
       <div className="max-w-[1400px] mx-auto bg-white/85 backdrop-blur-md rounded-3xl md:rounded-[28px] shadow-2xl border border-white p-3 md:p-5 flex flex-col lg:flex-row gap-5">
-        <Sidebar
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          isOpen={isSidebarOpen}
-          onClose={() => setIsSidebarOpen(false)}
-        />
+            <Sidebar
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        onNewChat={() => {
+          setMessages([]);
+          setSessionId(undefined);
+        }}
+        onLogout={() => {
+          console.log("User logged out");
+        }}
+      />
 
         <div className="flex-1 flex flex-col gap-4 min-w-0">
           {/* Top Header */}
